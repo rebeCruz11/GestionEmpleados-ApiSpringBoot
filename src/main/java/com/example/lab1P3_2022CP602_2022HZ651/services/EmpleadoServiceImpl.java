@@ -5,6 +5,7 @@ import com.example.lab1P3_2022CP602_2022HZ651.modelo.Empleado;
 import org.springframework.stereotype.Service;
 
 
+import java.time.LocalDate;
 import java.util.List;
 @Service
 public class EmpleadoServiceImpl implements EmpleadoService {
@@ -30,6 +31,9 @@ public class EmpleadoServiceImpl implements EmpleadoService {
 
         if (duiExiste) {
             throw new IllegalArgumentException("El DUI ya está registrado");
+        }
+        if (empleado.getFechaContratacion() != null && empleado.getFechaContratacion().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de contratación no puede ser en el futuro");
         }
 
         return empleadoRepo.save(empleado);

@@ -3,6 +3,7 @@ package com.example.lab1P3_2022CP602_2022HZ651.interfaces;
 import com.example.lab1P3_2022CP602_2022HZ651.modelo.Empleado;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IEmpleadoRepository extends JpaRepository<Empleado, Long> {
